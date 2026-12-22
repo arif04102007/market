@@ -24,8 +24,10 @@ Delete `./data/` to start from an empty database.
 
 ### Option B — PostgreSQL
 
+Create the database first (e.g. `CREATE DATABASE marketplace;` on a local PostgreSQL
+running on `localhost:5432` with user/password `postgres`/`postgres`), then:
+
 ```bash
-docker compose up -d db                     # postgres:16 on localhost:5432, db/user/password = marketplace/postgres/postgres
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=postgres
 # equivalent: --spring.profiles.active=postgres
 ```
@@ -54,7 +56,6 @@ src/main/java/edu/sst/independentmakersmarketplace/
   controller/    SellerProfileController.java, ProductController.java
 src/main/resources/  application.properties, application-postgres.properties
 postman/             Independent-Makers-Marketplace.postman_collection.json
-docker-compose.yml   PostgreSQL for the `postgres` profile
 ```
 
 ## Endpoint examples
