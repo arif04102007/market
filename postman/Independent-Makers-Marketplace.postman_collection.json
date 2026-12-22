@@ -1,0 +1,145 @@
+{
+  "info": {
+    "_postman_id": "7f3a2c41-0000-4000-8000-independentmakers",
+    "name": "Independent Makers Marketplace - Lab 02",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Lab 02 verification checklist. Base URL variable: {{baseUrl}} (default http://localhost:8080). Run in order: create profile first, note its id, then create a listing with that ownerId."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "profileId", "value": "1" },
+    { "key": "listingId", "value": "1" },
+    { "key": "ownerId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "SellerProfile - create (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"shopName\": \"Clay Studio\",\n  \"email\": \"clay@example.test\",\n  \"description\": \"Makes ceramic kitchenware\",\n  \"tags\": [\"ceramics\"]\n}" },
+        "url": { "raw": "{{baseUrl}}/api/profiles", "host": ["{{baseUrl}}"], "path": ["api", "profiles"] }
+      }
+    },
+    {
+      "name": "SellerProfile - create duplicate email (409)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"shopName\": \"Copy Studio\",\n  \"email\": \"CLAY@example.test\",\n  \"tags\": []\n}" },
+        "url": { "raw": "{{baseUrl}}/api/profiles", "host": ["{{baseUrl}}"], "path": ["api", "profiles"] }
+      }
+    },
+    {
+      "name": "SellerProfile - create invalid input (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"shopName\": \"\",\n  \"email\": \"not-an-email\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/profiles", "host": ["{{baseUrl}}"], "path": ["api", "profiles"] }
+      }
+    },
+    {
+      "name": "SellerProfile - findAll",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/profiles", "host": ["{{baseUrl}}"], "path": ["api", "profiles"] } }
+    },
+    {
+      "name": "SellerProfile - findById",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/profiles/{{profileId}}", "host": ["{{baseUrl}}"], "path": ["api", "profiles", "{{profileId}}"] } }
+    },
+    {
+      "name": "SellerProfile - findById missing (404)",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/profiles/999999", "host": ["{{baseUrl}}"], "path": ["api", "profiles", "999999"] } }
+    },
+    {
+      "name": "SellerProfile - searchByTag mixed case",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/profiles/search?tag=CERAMICS", "host": ["{{baseUrl}}"], "path": ["api", "profiles", "search"], "query": [{ "key": "tag", "value": "CERAMICS" }] } }
+    },
+    {
+      "name": "SellerProfile - searchByTag no results ([])",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/profiles/search?tag=no-such-tag", "host": ["{{baseUrl}}"], "path": ["api", "profiles", "search"], "query": [{ "key": "tag", "value": "no-such-tag" }] } }
+    },
+    {
+      "name": "SellerProfile - replace PUT (full state)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"shopName\": \"Clay Studio Updated\",\n  \"email\": \"clay@example.test\",\n  \"description\": \"Makes ceramic kitchenware\",\n  \"tags\": [\"ceramics\", \"pottery\"]\n}" },
+        "url": { "raw": "{{baseUrl}}/api/profiles/{{profileId}}", "host": ["{{baseUrl}}"], "path": ["api", "profiles", "{{profileId}}"] }
+      }
+    },
+    {
+      "name": "SellerProfile - patch one field (rest preserved, explicit null ignored)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"description\": null,\n  \"tags\": [\"ceramics\"]\n}" },
+        "url": { "raw": "{{baseUrl}}/api/profiles/{{profileId}}", "host": ["{{baseUrl}}"], "path": ["api", "profiles", "{{profileId}}"] }
+      }
+    },
+    {
+      "name": "Product - create (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Glazed tea mug\",\n  \"description\": \"Handmade blue stoneware mug\",\n  \"tags\": [\"drinkware\"],\n  \"ownerId\": {{ownerId}}\n}" },
+        "url": { "raw": "{{baseUrl}}/api/listings", "host": ["{{baseUrl}}"], "path": ["api", "listings"] }
+      }
+    },
+    {
+      "name": "Product - create with unknown owner (404)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Orphan mug\",\n  \"tags\": [\"drinkware\"],\n  \"ownerId\": 999999\n}" },
+        "url": { "raw": "{{baseUrl}}/api/listings", "host": ["{{baseUrl}}"], "path": ["api", "listings"] }
+      }
+    },
+    {
+      "name": "Product - findAll",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/listings", "host": ["{{baseUrl}}"], "path": ["api", "listings"] } }
+    },
+    {
+      "name": "Product - findById",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/listings/{{listingId}}", "host": ["{{baseUrl}}"], "path": ["api", "listings", "{{listingId}}"] } }
+    },
+    {
+      "name": "Product - findById missing (404)",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/listings/999999", "host": ["{{baseUrl}}"], "path": ["api", "listings", "999999"] } }
+    },
+    {
+      "name": "Product - searchByTag mixed case",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/listings/search?tag=Drinkware", "host": ["{{baseUrl}}"], "path": ["api", "listings", "search"], "query": [{ "key": "tag", "value": "Drinkware" }] } }
+    },
+    {
+      "name": "Product - searchByTag no results ([])",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/listings/search?tag=no-such-tag", "host": ["{{baseUrl}}"], "path": ["api", "listings", "search"], "query": [{ "key": "tag", "value": "no-such-tag" }] } }
+    },
+    {
+      "name": "Product - findByOwnerId existing owner",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/listings/by-owner/{{ownerId}}", "host": ["{{baseUrl}}"], "path": ["api", "listings", "by-owner", "{{ownerId}}"] } }
+    },
+    {
+      "name": "Product - findByOwnerId unknown owner (404)",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/listings/by-owner/999999", "host": ["{{baseUrl}}"], "path": ["api", "listings", "by-owner", "999999"] } }
+    },
+    {
+      "name": "Product - replace PUT (full state)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Glazed tea mug\",\n  \"description\": \"Handmade blue stoneware mug\",\n  \"tags\": [\"drinkware\", \"ceramics\"],\n  \"ownerId\": {{ownerId}}\n}" },
+        "url": { "raw": "{{baseUrl}}/api/listings/{{listingId}}", "host": ["{{baseUrl}}"], "path": ["api", "listings", "{{listingId}}"] }
+      }
+    },
+    {
+      "name": "Product - patch one field (rest preserved)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"description\": \"Updated description\"\n}" },
+        "url": { "raw": "{{baseUrl}}/api/listings/{{listingId}}", "host": ["{{baseUrl}}"], "path": ["api", "listings", "{{listingId}}"] }
+      }
+    }
+  ]
+}
