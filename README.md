@@ -125,7 +125,3 @@ Automated tests (`./mvnw test`, MockMvc against in-memory H2) — **3 tests, all
 Also verified live against the packaged jar (default H2 file database): created the Clay Studio sample (201s), searched by tag in mixed case, listed `by-owner/1`, then **restarted the app and confirmed both records were still returned by `GET /api/profiles` and `GET /api/listings`**.
 
 A ready-made request checklist is in `postman/Independent-Makers-Marketplace.postman_collection.json` (import into Postman; set `baseUrl`, `profileId`, `listingId`, `ownerId` collection variables — run "create profile" first).
-
-## Submission
-
-Push this repository to GitHub and submit in the [Lab 02 form](https://docs.google.com/forms/d/e/1FAIpQLSd562wNlUSLi6HcoHojqqeiXZoeogrN7zOeJd2AoJWeo8xQFw/viewform) with your full name, SST email, SST roll number, repository URL, and the full hash of the commit to be graded (`git rev-parse HEAD`).
